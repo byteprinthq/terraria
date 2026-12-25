@@ -1,3 +1,11 @@
 <?php
 
-return require __DIR__.'/../zh-Hans/plans.php';
+return [
+    'copies' => '手动创建的世界备份',
+    'copies_help' => '0 表示不限。扩展为安全自动创建的备份不计入。',
+    'version' => '更换服务器版本',
+    'version_help' => '是否允许更换为其他版本。',
+    'mods' => '添加模组和插件',
+    'mods_help' => '是否允许上传和开启模组或插件。关闭和移除始终可用。',
+    'closing.stays' => '世界、设置和备份都会保留。计划的重启和保存会暂停。',
+];

@@ -7,7 +7,5 @@ return [
     'version_help' => 'Whether people may change to another version.',
     'mods' => 'Add mods and plugins',
     'mods_help' => 'Whether people may upload and switch on mods or plugins. Switching off and removing stay possible.',
-    'closing' => [
-        'stays' => 'Worlds, settings and copies stay. Planned restarts and saves pause.',
-    ],
+    'closing.stays' => 'Worlds, settings and copies stay. Planned restarts and saves pause.',
 ];

@@ -7,7 +7,5 @@ return [
     'version_help' => 'Ob man zu einer anderen Version wechseln darf.',
     'mods' => 'Mods und Plugins hinzufügen',
     'mods_help' => 'Ob man Mods oder Plugins hochladen und einschalten darf. Ausschalten und Entfernen bleiben möglich.',
-    'closing' => [
-        'stays' => 'Welten, Einstellungen und Kopien bleiben. Geplante Neustarts und Speicherungen ruhen.',
-    ],
+    'closing.stays' => 'Welten, Einstellungen und Kopien bleiben. Geplante Neustarts und Speicherungen ruhen.',
 ];
