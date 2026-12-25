@@ -1,0 +1,20 @@
+{
+  "id": "terraria",
+  "name": "Terraria",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Everything a Terraria server needs in one place: settings as forms, players and bans, worlds with a way back, mods and plugins, versions and events. For vanilla, TShock and tModLoader.",
+  "provider": "Terraria\\TerrariaProvider",
+  "autoload": { "Terraria\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.3", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "terrx",
+    "screens": [
+      { "id": "main", "area": "server", "path": "terraria", "permission": ["ext.terraria.view"], "nav": { "label": "Terraria", "icon": "tree-pine", "order": 46 }, "when": { "runtime": true } }
+    ]
+  }
+}

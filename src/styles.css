@@ -1,0 +1,544 @@
+/* Your classes start with terrx- so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(terrx);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(terrx);
+@import '@pterodactyl/sdk/theme.css';
+
+/* The panel's quiet colour is hard to read on its cards. With a part of the text colour in it, it reaches 4.5 to 1 in dark and in light. */
+.terrx-page,
+.terrx-ask {
+    --terrx-quiet: color-mix(in oklab, var(--muted-foreground) 22%, var(--foreground));
+    --terrx-bad: color-mix(in oklab, var(--destructive) 20%, var(--foreground));
+}
+.light :is(.terrx-page, .terrx-ask) {
+    --terrx-bad: color-mix(in oklab, var(--destructive) 60%, var(--foreground));
+}
+.terrx-page :is(button, h2, h3, h4),
+[role='dialog']:has(.terrx-ask) :is(button, h2, h3, h4) {
+    letter-spacing: normal;
+    text-transform: none;
+}
+.terrx-page [role='alert']:has(> svg, > * > svg) {
+    background: none;
+}
+.terrx-page .terrx-text,
+[role='dialog']:has(.terrx-ask) .terrx-text {
+    border-color: var(--border);
+    background: none;
+    color: var(--foreground);
+}
+
+.terrx-page,
+.terrx-stack,
+.terrx-ask {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+/* Cards of the panel keep their own box; what is in them gets room. */
+.terrx-stack > * > * {
+    min-width: 0;
+}
+.terrx-stack :is(.terrx-quiet, label) + :is(div, ul, ol, form, input, button, p) {
+    margin-top: 0.5rem;
+}
+.terrx-stack :is(.terrx-list, .terrx-items, .terrx-presets, .terrx-picks, .terrx-order) + button,
+.terrx-stack :is(.terrx-list, .terrx-presets) + form {
+    margin-top: 0.75rem;
+}
+.terrx-two {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+}
+.terrx-two > * {
+    min-width: 0;
+}
+@media (min-width: 1100px) {
+    .terrx-two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.terrx-part {
+    animation: terrx-in 160ms ease-out;
+}
+@keyframes terrx-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+.terrx-tabs {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+}
+.terrx-tab {
+    position: relative;
+    flex: none;
+    min-height: 2.75rem;
+    color: var(--terrx-quiet);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.terrx-tab::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+    opacity: 0;
+    transform: scaleX(0.5);
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+.terrx-tab:hover,
+.terrx-tab[aria-selected='true'] {
+    color: var(--foreground);
+}
+.terrx-tab[aria-selected='true']::after {
+    opacity: 1;
+    transform: none;
+}
+
+.terrx-quiet {
+    color: var(--terrx-quiet);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.terrx-wrong {
+    color: var(--terrx-bad);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+.terrx-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.terrx-dot {
+    display: inline-block;
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline-end: 0.5rem;
+    border-radius: 50%;
+    background: var(--muted-foreground);
+}
+.terrx-dot-good {
+    background: #3fb27f;
+}
+.terrx-dot-warn {
+    background: #d99a2b;
+}
+.terrx-dot-bad {
+    background: var(--destructive);
+}
+.terrx-problem,
+.terrx-bar,
+.terrx-row,
+.terrx-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+.terrx-bar > :is(input, div):first-child,
+.terrx-bar > input {
+    flex: 1 1 14rem;
+    width: auto;
+    min-width: 0;
+}
+.terrx-grow {
+    flex: 1 1 10rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.terrx-grow > .terrx-tag {
+    margin-inline-start: 0.75rem;
+}
+.terrx-waiting {
+    display: flex;
+    justify-content: center;
+    padding-block: 2.5rem;
+}
+.terrx-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8125rem;
+    color: var(--terrx-quiet);
+}
+.terrx-number {
+    min-width: 1.75rem;
+    color: var(--terrx-quiet);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Small quiet buttons and the ones that are only a sign */
+.terrx-small,
+.terrx-picks button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    max-width: 100%;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: border-color 140ms ease-out, transform 140ms ease-out, opacity 140ms ease-out;
+}
+.terrx-stack > .terrx-small {
+    align-self: start;
+}
+.terrx-small:hover:enabled,
+.terrx-picks button:hover:enabled,
+.terrx-presets button:hover:enabled {
+    border-color: var(--muted-foreground);
+}
+.terrx-small:active:enabled,
+.terrx-picks button:active:enabled,
+.terrx-presets button:active:enabled,
+.terrx-plain:active:enabled {
+    transform: scale(0.97);
+}
+.terrx-small:disabled,
+.terrx-picks button:disabled,
+.terrx-presets button:disabled,
+.terrx-plain:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+.terrx-picks button[aria-pressed='true'],
+.terrx-presets button[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.terrx-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.terrx-plain {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--terrx-quiet);
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.terrx-plain:hover:enabled {
+    color: var(--foreground);
+}
+.terrx-plain svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Choices as cards: presets and the parts of the world */
+.terrx-presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+    gap: 0.75rem;
+}
+.terrx-presets button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    background: none;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 140ms ease-out, transform 140ms ease-out, opacity 140ms ease-out;
+}
+
+/* Lists */
+.terrx-list li,
+.terrx-order li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-block: 0.375rem;
+    border-top: 1px solid var(--border);
+}
+.terrx-list li:first-child,
+.terrx-order li:first-child,
+.terrx-items li:first-child {
+    border-top: 0;
+}
+.terrx-list .terrx-dot {
+    margin: 0;
+}
+.terrx-list li > span:not([class]) {
+    flex: 1 1 12rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.terrx-order li {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+}
+.terrx-items li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+.terrx-head .terrx-grow {
+    display: flex;
+    flex-direction: column;
+}
+.terrx-scroll {
+    max-height: 45vh;
+    overflow-y: auto;
+}
+.terrx-was {
+    color: var(--terrx-quiet);
+    text-decoration: line-through;
+}
+.terrx-level {
+    min-width: 9rem;
+}
+.terrx-diff h4 {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+.terrx-diff p {
+    overflow-wrap: anywhere;
+}
+
+/* The overview: four facts in a row, two on a phone */
+.terrx-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+    overflow: hidden;
+}
+.terrx-facts > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    min-width: 0;
+    padding: 1rem 1.25rem;
+    /* A line between neighbours, whatever the number of columns. */
+    box-shadow: -1px 0 0 var(--border), 0 -1px 0 var(--border);
+}
+.terrx-facts dt {
+    color: var(--terrx-quiet);
+    font-size: 0.875rem;
+}
+.terrx-facts dd {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The sandbox form */
+.terrx-group {
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+}
+.terrx-group h3 button {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 3.25rem;
+    padding-inline: 1.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+}
+.terrx-fields {
+    padding-inline: 1.25rem;
+    animation: terrx-in 160ms ease-out;
+}
+.terrx-field {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--border);
+}
+@media (min-width: 720px) {
+    .terrx-field {
+        grid-template-columns: minmax(0, 1fr) 15rem;
+        align-items: start;
+    }
+}
+.terrx-about {
+    min-width: 0;
+}
+.terrx-about label {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+.terrx-control {
+    min-width: 0;
+}
+.terrx-control input {
+    width: 100%;
+}
+
+/* What is not saved yet stays in reach */
+.terrx-save {
+    position: sticky;
+    bottom: 0.75rem;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--primary);
+    border-radius: 0.75rem;
+    background: var(--card);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+}
+.terrx-save > span:first-child {
+    margin-inline-end: auto;
+}
+.terrx-code,
+.terrx-answer {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8125rem;
+}
+.terrx-answer {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-block: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .terrx-page *,
+    .terrx-ask * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Every button can be hit with a finger */
+.terrx-page button,
+.terrx-ask button {
+    min-height: 2.5rem;
+}
+.terrx-moving progress {
+    display: block;
+    width: 100%;
+    height: 0.5rem;
+    margin-block: 0.5rem;
+    border: 0;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    accent-color: var(--primary);
+}
+
+/* Lists of worlds, people, mods */
+.terrx-rows > li {
+    border-top: 1px solid var(--border);
+    padding-block: 0.75rem;
+}
+.terrx-rows > li:first-child {
+    border-top: 0;
+}
+.terrx-row > .terrx-dot {
+    margin: 0;
+}
+.terrx-title {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+.terrx-doing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.terrx-line {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+.terrx-line > label {
+    font-weight: 500;
+}
+.terrx-line input:not([type='checkbox']) {
+    width: 100%;
+}
+.terrx-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+.terrx-facts dd {
+    flex-wrap: wrap;
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+}
+.terrx-colour {
+    height: 2.5rem;
+    padding: 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    cursor: pointer;
+}
+
+/* What follows a row, a list or a field in a card keeps its distance. A dialog and a form in columns have a gap of their own. */
+.terrx-stack :is(.terrx-row, .terrx-rows, .terrx-facts, .terrx-bar, .terrx-line, .terrx-moving) + :not(.terrx-ask > *, .terrx-stack > *, .terrx-rows > *, .terrx-row > *, .terrx-grow > *) {
+    margin-top: 0.75rem;
+}
+.terrx-title > .terrx-tag {
+    margin-inline-start: 0.75rem;
+}
+.terrx-line > .terrx-quiet {
+    margin-top: 0;
+}
+.terrx-short {
+    max-width: 26rem;
+}
+.terrx-stack :is([role='alert'], button) + :is(.terrx-quiet, .terrx-picks, .terrx-ask):not(.terrx-ask > *, .terrx-row > *, .terrx-bar > *),
+.terrx-ask > .terrx-ask {
+    margin-top: 0.75rem;
+}
+.terrx-short > input {
+    flex-basis: 17rem;
+}
