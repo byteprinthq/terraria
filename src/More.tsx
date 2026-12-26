@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useApi, useChange, useRead, type Act, type Kind, type Overview, type Planned } from './api';
 import { Ask, Line, Pending, Picks, Quiet } from './ui';
 import { exactly, useWords } from './words';
+import { mark } from './mark';
 
 export function More() {
     const act = useServerPermission('ext.terraria.act');
@@ -99,7 +100,7 @@ function Plan() {
                     <Button isSecondary color='grey' className='terrx-text' disabled={now.what === 'restart' && !power} isLoading={calm.isPending} onClick={() => calm.mutate()}>{t('more.call_off')}</Button>
                 </>
             ) : (
-                <div className='terrx-ask'>
+                <div ref={mark} className='terrx-ask'>
                     {power && <Picks label={t('more.what')} value={what} onChange={setWhat} options={[{ value: 'restart', label: t('more.restart') }, { value: 'save', label: t('more.save') }]} />}
                     <Picks label={t('more.when')} value={when} onChange={setWhen} options={[{ value: 'once', label: t('more.once') }, { value: 'daily', label: t('more.daily') }]} />
                     {when === 'once' ? (

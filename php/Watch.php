@@ -13,6 +13,13 @@ use Throwable;
 /** Every minute: warns in the game, saves and restarts when it is time, and picks up a change of the version that lost its worker. */
 final class Watch
 {
+    /** Asked before anything runs: is something planned soon, or did a piece of work lose its worker? */
+    public static function waits(): bool
+    {
+        return (bool) rescue(fn (): bool => Plan::query()->where('at', '<=', time() + 60 * (max(Plan::WARNINGS) + 1))->exists()
+            || Change::query()->where('state', 'running')->where('beat', '<', time() - Change::QUIET)->exists(), false, false);
+    }
+
     /** Runs inside the scheduler: only asks what there is to do and hands it to the queue. */
     public static function tick(): void
     {

@@ -13,7 +13,7 @@
     --terrx-bad: color-mix(in oklab, var(--destructive) 60%, var(--foreground));
 }
 .terrx-page :is(button, h2, h3, h4),
-[role='dialog']:has(.terrx-ask) :is(button, h2, h3, h4) {
+[role='dialog'][data-terraria] :is(button, h2, h3, h4) {
     letter-spacing: normal;
     text-transform: none;
 }
@@ -21,7 +21,7 @@
     background: none;
 }
 .terrx-page .terrx-text,
-[role='dialog']:has(.terrx-ask) .terrx-text {
+[role='dialog'][data-terraria] .terrx-text {
     border-color: var(--border);
     background: none;
     color: var(--foreground);

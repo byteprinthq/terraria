@@ -1,6 +1,7 @@
 import { Button, cn, Dialog, Spinner } from '@pterodactyl/sdk';
 import type { ReactNode } from 'react';
 import { useWords } from './words';
+import { mark } from './mark';
 
 /** Loading and "did not work", the same everywhere. */
 export function Pending({ error, again }: { error: unknown; again: () => void }) {
@@ -49,7 +50,7 @@ export function Ask({ open, title, go, danger, pending, error, disabled, onClose
     const { t, problem, dir } = useWords();
     return (
         <Dialog hideCloseIcon open={open} title={title} preventExternalClose={pending} onClose={onClose}>
-            <div className='terrx-ask' dir={dir}>
+            <div ref={mark} className='terrx-ask' dir={dir}>
                 {children}
                 {!!error && (
                     <p role='alert' className='terrx-wrong'>
