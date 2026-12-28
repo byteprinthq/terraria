@@ -19,7 +19,7 @@ use Pterodactyl\Models\Server;
 
 const PREFIX = 'terraria';
 const KEY = 'terraria:silent:';
-const TABLES = ['terraria_plans'];
+const TABLES = ['terraria_plans', 'terraria_counts'];
 const EGG = 'Terraria';
 const STARTUP = './TerrariaServer -config serverconfig.txt';
 
@@ -28,6 +28,7 @@ $app = require '/app/bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
 $app->make(Kernel::class)->all();
 Queue::fake();
+Illuminate\Support\Facades\Event::listen('insights.keep', fn () => 1);
 
 $asked = 0;
 $wrong = 0;
@@ -77,6 +78,7 @@ try {
         $server = Server::query()->findOrFail($one['server']);
         $due = time() + 240 + $which;
         DB::table('terraria_plans')->insert(['server_id' => $server->id, 'user_id' => $owner, 'at' => $due, 'what' => 'restart']);
+        DB::table('terraria_counts')->insert(['server_id' => $server->id, 'user_id' => $owner, 'due' => time() - 5]);
     }
 
     $mine = collect($app->make(Schedule::class)->events())->filter(fn (Job $one): bool => str_starts_with((string) $one->description, PREFIX . ':'));

@@ -5,8 +5,10 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Pterodactyl\Facades\Daemon;
 use Pterodactyl\Models\Subuser;
+use Terraria\Count;
 use Terraria\Plan;
 use Terraria\Watch;
 
@@ -18,7 +20,7 @@ try {
     }
     // Who gets in, on every route. A viewer has only "view" and may list files.
     $sum = str_repeat('a', 40);
-    $routes = [['GET', '/here', [], 200], ['GET', '/overview', [], 200], ['GET', '/online', [], 403], ['GET', '/acts', [], 403], ['POST', '/acts', ['act' => 'rain'], 403], ['POST', '/say', ['text' => 'x'], 403], ['POST', '/plan', ['what' => 'save', 'minutes' => 5], 403], ['DELETE', '/plan', [], 403],
+    $routes = [['GET', '/here', [], 200], ['GET', '/overview', [], 200], ['GET', '/online', [], 403], ['GET', '/acts', [], 403], ['POST', '/acts', ['act' => 'rain'], 403], ['POST', '/say', ['text' => 'x'], 403], ['POST', '/plan', ['what' => 'save', 'minutes' => 5], 403], ['DELETE', '/plan', [], 403], ['PUT', '/count', ['on' => true], 403],
         ['GET', '/settings', [], 403], ['GET', '/settings/sheet', ['sheet' => 'tshock'], 403], ['PUT', '/settings/sheet?sheet=tshock', ['values' => ['MaxSlots' => 3], 'sum' => $sum], 403], ['POST', '/settings/undo?sheet=tshock', [], 403],
         ['GET', '/players', [], 403], ['POST', '/players/kick', ['name' => 'x', 'slot' => 0], 403], ['POST', '/players/ban', ['name' => 'x', 'slot' => 0], 403], ['POST', '/bans', ['name' => 'x'], 403], ['DELETE', '/bans/1', [], 403], ['PUT', '/whitelist', ['on' => false, 'list' => []], 403],
         ['GET', '/accounts', [], 403], ['POST', '/accounts', ['name' => 'x', 'group' => 'owner'], 403], ['POST', '/accounts/delete', ['name' => 'Mara'], 403], ['POST', '/groups', ['name' => 'x', 'parent' => 'default'], 403], ['POST', '/groups/delete', ['name' => 'guest'], 403], ['PUT', '/groups/right', ['group' => 'guest', 'right' => 'x', 'on' => true], 403],
@@ -53,6 +55,30 @@ try {
     $is('no accounts yet', [200, false], [$ask($full, 'GET', '/accounts'), $json('found')]);
     $power('start');
     $is('runs', 'running', $state());
+
+    // Counting players, with an Insights that is only pretended
+    foreach (['insights.keep', 'insights.figures'] as $name) {
+        Event::forget($name);
+    }
+    $is('without Insights there is nothing to switch', [null, null, 404], [$ask($full, 'GET', '/overview') === 200 ? $json('count') : 'x', $json('day'), $ask($full, 'PUT', '/count', ['on' => true])]);
+    $kept = [];
+    Event::listen('insights.keep', function (mixed $of, array $figures) use (&$kept): int {
+        $kept[] = $figures;
+
+        return 1;
+    });
+    Event::listen('insights.figures', fn (mixed $user, mixed $of, string $range): array => ['range' => $range]);
+    $is('off at first', [200, false, 'day'], [$ask($full, 'GET', '/overview'), $json('count.on'), $json('day.range')]);
+    $is('on', [200, true], [$ask($full, 'PUT', '/count', ['on' => true]), $json('on')]);
+    $one = (int) DB::table('terraria_counts')->value('server_id');
+    new Count($one)->handle();
+    $is('counted', [['people' => 2]], $kept);
+    $is('and not again before five minutes', [true, false], [DB::table('terraria_counts')->value('due') > time() + 200, Count::waits()]);
+    DB::table('terraria_counts')->update(['user_id' => $viewer->id]);
+    new Count($one)->handle();
+    $is('not in the name of somebody who may not', [1, 0], [count($kept), DB::table('terraria_counts')->count()]);
+    $ask($full, 'PUT', '/count', ['on' => true]);
+    $is('off again', [200, false, 0], [$ask($full, 'PUT', '/count', ['on' => false]), $json('on'), DB::table('terraria_counts')->count()]);
 
     // Players with names that look like commands
     $is('online', [200, 2, 'Al "x" /off'], [$ask($full, 'GET', '/online'), $json('count'), $json('players.0.name')]);

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- With our extension Insights the first page shows how many played over the last 24 hours, seven and 30 days, beside processor, memory and network. Without it nothing changes
+- For that the game can be asked every five minutes how many play. Off until you switch it on under More, because each question leaves lines in the console
+
 ## 1.0.2
 
 - The panel reacts quicker: the look of the dialogs no longer makes the browser go over the whole page again after every small change on it

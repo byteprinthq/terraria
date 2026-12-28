@@ -91,6 +91,18 @@ Time, weather, armies and clean-up at a press, and a restart with warnings in th
 
 ![Buttons for time, weather, events and clean-up](art/events.webp)
 
+### See who came when
+
+With our free extension [Insights](https://github.com/byteprinthq/insights) 1.1 the first page shows players, processor, memory and network over 24 hours, seven
+and thirty days.
+
+![The first page with the state, four figures and a chart of players](art/lastday.webp)
+
+Terraria tells nobody outside how many play. So the number is known whenever somebody looks at the page, and, if you switch it on under More, every five
+minutes. Each question leaves one or two lines in the console, and one for each player.
+
+![The switch for counting players every five minutes](art/count.webp)
+
 ### In Arabic and on a phone
 
 <img src="art/arabic.webp" width="66%" alt="The same overview in Arabic, laid out from right to left"> <img src="art/phone.webp" width="26%" alt="The overview on a phone">

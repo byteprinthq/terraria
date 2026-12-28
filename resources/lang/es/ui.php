@@ -382,6 +382,10 @@ return [
         'step_back' => 'Devolviendo los archivos anteriores',
     ],
     'more' => [
+        'count' => 'Jugadores a lo largo del tiempo',
+        'count_about' => 'Terraria no dice a nadie de fuera cuántos juegan, así que se le pregunta en su consola cada cinco minutos. Cada pregunta deja allí una o dos líneas, y una por jugador. El gráfico está en la primera página.',
+        'count_on' => 'Contar jugadores cada cinco minutos',
+        'saved' => 'Guardado',
         'off' => 'Para esto el servidor debe estar en marcha.',
         'sent' => 'Enviado al juego.',
         'answer' => 'Respuesta del servidor',

@@ -19,6 +19,7 @@ Route::get('/acts', [OverviewController::class, 'acts']);
 Route::post('/acts', [OverviewController::class, 'act'])->middleware('throttle:40,1,terraria-act');
 Route::post('/say', [OverviewController::class, 'say'])->middleware('throttle:20,1,terraria-say');
 Route::post('/plan', [OverviewController::class, 'plan'])->middleware('throttle:20,1,terraria-plan');
+Route::put('/count', [OverviewController::class, 'count'])->middleware('throttle:20,1,terraria-plan');
 Route::delete('/plan', [OverviewController::class, 'calm']);
 
 Route::get('/settings', [SettingsController::class, 'index']);

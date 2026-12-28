@@ -1,4 +1,5 @@
 import { Alert, Button, Card, toast, useServerPermission } from '@pterodactyl/sdk';
+import { createElement } from 'react';
 import { useApi, useChange, useRead, type Online, type Overview as Data } from './api';
 import type { Go } from './Page';
 import { Dot, Name, Pending, Quiet } from './ui';
@@ -61,6 +62,9 @@ export function Overview({ go }: { go: Go }) {
                     <Quiet>{world?.events.length ? listed(world.events.map((one) => t(`event.${one}`)), locale) : t('overview.at_save')}</Quiet>
                 </div>
             </dl>
+
+            {/* Of the extension Insights. Without it, or without the right to see it, this is an empty element. */}
+            {data.day && createElement('insights-figures', { server: api.uuid, show: 'people processor memory network', day: JSON.stringify(data.day) })}
 
             <Card title={t('overview.now')}>
                 {!data.reads ? (

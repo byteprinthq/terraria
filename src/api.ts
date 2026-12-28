@@ -56,6 +56,10 @@ export interface Overview {
     problems: Problem[];
     plan: Planned;
     change: Changing | null;
+    /** The answer of the extension Insights, handed on as it came. */
+    day: object | null;
+    /** Null: without Insights nobody would draw it. */
+    count: { on: boolean } | null;
 }
 export interface Player {
     name: string;

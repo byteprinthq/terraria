@@ -3,6 +3,8 @@
 return [
     'server' => [
         'terraria' => [
+            'count_on' => 'Lets the game be asked how many play',
+            'count_off' => 'No longer lets the game be asked how many play',
             'settings' => 'Changed settings in :file: :names',
             'settings_back' => 'Took back a change of settings in :file',
             'kick' => 'Kicked :player',

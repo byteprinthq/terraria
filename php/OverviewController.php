@@ -27,6 +27,8 @@ final class OverviewController extends Controller
         $state = $console->state();
         $data = ['kind' => $place->kind->value, 'state' => $state, 'reads' => $user->can('file.read', $server) && $user->can('file.read-content', $server), 'asks' => $user->can('control.console', $server),
             'most' => (int) $place->bound->value('maxplayers') ?: null, 'world' => null, 'file' => null, 'version' => null, 'newer' => null, 'problems' => [], 'plan' => Plan::of($server)->shown(),
+            // The last day, where the extension Insights is there and this person may see it.
+            'day' => event('insights.figures', [$user, $server, 'day'])[0] ?? null, 'count' => Count::shown($server),
             'change' => Change::query()->where('server_id', $server->id)->whereIn('state', ['running', 'halted'])->first()?->shown()];
         if ($data['reads']) {
             $data['most'] ??= (int) ($place->config()['maxplayers'] ?? 0) ?: null;
@@ -51,7 +53,22 @@ final class OverviewController extends Controller
             return new JsonResponse(['count' => null, 'players' => [], 'sure' => false]);
         }
 
-        return new JsonResponse($console->ask(Online::command($place->kind), fn (array $new): ?array => Online::read($place->kind, $new)) ?? ['count' => null, 'players' => [], 'sure' => false]);
+        $found = $console->ask(Online::command($place->kind), fn (array $new): ?array => Online::read($place->kind, $new));
+        Count::hand($server, $found['count'] ?? null);
+
+        return new JsonResponse($found ?? ['count' => null, 'players' => [], 'sure' => false]);
+    }
+
+    /** Whether the game is asked every five minutes how many play. */
+    public function count(Request $request, Server $server): JsonResponse
+    {
+        $this->may($request, $server, 'act', 'control.console');
+        $on = (bool) $request->validate(['on' => ['required', 'boolean']])['on'];
+        throw_unless(Count::heard(), new Refused('gone', 404));
+        Count::set($request->user(), $server, $on);
+        $this->log($server, $on ? 'count_on' : 'count_off');
+
+        return new JsonResponse(Count::shown($server));
     }
 
     public function acts(Request $request, Server $server): JsonResponse

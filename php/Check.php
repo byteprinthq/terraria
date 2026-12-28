@@ -52,6 +52,12 @@ final class Check implements ShouldBeUnique, ShouldQueue
         return false;
     }
 
+    /** Leaves the node alone for a while, if that is what went wrong. */
+    public static function silent(int $node, Throwable $problem): void
+    {
+        self::noAnswer($problem) && Cache::put("terraria:silent:$node", true, self::REST);
+    }
+
     public function handle(): void
     {
         gc_collect_cycles(); // What the jobs before left lying. PHP itself waits with that until the worker is nearly full.
@@ -67,9 +73,7 @@ final class Check implements ShouldBeUnique, ShouldQueue
                 Watch::one($plan);
             }
         } catch (Throwable $problem) {
-            if (isset($node) && self::noAnswer($problem)) {
-                Cache::put("terraria:silent:$node", true, self::REST);
-            }
+            isset($node) && self::silent((int) $node, $problem);
             // A node that is away is not a fault of this extension.
             logger()->warning('terraria: a server could not be looked at', ['plan' => $this->plan, 'problem' => $problem->getMessage()]);
         } finally {

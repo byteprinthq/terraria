@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Input, Select, toast, useServerPermission } from '@pterodactyl/sdk';
+import { Alert, Button, Card, Input, Select, Switch, toast, useServerPermission } from '@pterodactyl/sdk';
 import { useState } from 'react';
 import { useApi, useChange, useRead, type Act, type Kind, type Overview, type Planned } from './api';
 import { Ask, Line, Pending, Picks, Quiet } from './ui';
@@ -13,8 +13,30 @@ export function More() {
         <div className='terrx-stack'>
             {act && speaks && <Acts />}
             {restart && speaks && <Plan />}
+            {act && speaks && <Count />}
             {!speaks && <NoConsole />}
         </div>
+    );
+}
+
+function Count() {
+    const { t, problem } = useWords();
+    const api = useApi();
+    const count = useRead<Overview>('overview', 'overview', { every: 15_000 }).data?.count;
+    const set = useChange<{ on: boolean }, boolean>(null, (api, on) => api.send('put', 'count', { on }), (next) => {
+        const old = api.client.getQueryData<Overview>(api.key('overview'));
+        if (old) api.client.setQueryData(api.key('overview'), { ...old, count: next });
+        toast.success(t('more.saved'));
+    });
+    if (!count) return null;
+    return (
+        <Card title={t('more.count')}>
+            <Quiet>{t('more.count_about')}</Quiet>
+            <div ref={mark} className='terrx-ask'>
+                <Switch checked={count.on} disabled={set.isPending} onChange={(on) => set.mutate(on)} label={t('more.count_on')} />
+            </div>
+            {!!set.error && <p role='alert' className='terrx-wrong'>{problem(set.error)}</p>}
+        </Card>
     );
 }
 

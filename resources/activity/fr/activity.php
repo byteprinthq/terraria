@@ -3,6 +3,8 @@
 return [
     'server' => [
         'terraria' => [
+            'count_on' => 'Permet de demander au jeu combien de joueurs sont là',
+            'count_off' => 'Ne permet plus de demander au jeu combien de joueurs sont là',
             'settings' => 'A modifié des réglages dans :file : :names',
             'settings_back' => 'A annulé une modification des réglages dans :file',
             'kick' => 'A expulsé :player',

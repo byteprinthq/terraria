@@ -382,6 +382,10 @@ return [
         'step_back' => 'Putting the earlier files back',
     ],
     'more' => [
+        'count' => 'Players over time',
+        'count_about' => 'Terraria tells nobody outside how many play, so it is asked in its console every five minutes. Each question leaves one or two lines there, and one for each player. The chart stands on the first page.',
+        'count_on' => 'Count players every five minutes',
+        'saved' => 'Saved',
         'off' => 'The server has to run for this.',
         'sent' => 'Sent to the game.',
         'answer' => 'The server\'s answer',

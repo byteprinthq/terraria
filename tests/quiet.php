@@ -13,11 +13,13 @@ use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Queue;
 use Terraria\Check;
+use Terraria\Count;
 
 const PREFIX = 'terraria:';
-const TABLES = ['terraria_plans', 'terraria_changes'];
+const TABLES = ['terraria_plans', 'terraria_changes', 'terraria_counts'];
 
 require '/app/vendor/autoload.php';
 $app = require '/app/bootstrap/app.php';
@@ -77,6 +79,14 @@ try {
     $is('work that goes on by itself is left alone', [], $runs('2026-12-27 12:01'));
     DB::table('terraria_changes')->update(['beat' => 0]);
     $is('work that lost its worker is picked up', ['watch'], $runs('2026-12-27 12:01'));
+    $clear();
+    $row('terraria_counts', ['server_id' => $server, 'user_id' => 1, 'due' => time() - 5]);
+    Event::forget('insights.keep');
+    $is('players are not counted for nobody', [], $runs('2026-12-27 12:01'));
+    Event::listen('insights.keep', fn () => 1);
+    $is('with Insights they are', ['watch'], $runs('2026-12-27 12:01'));
+    $mine()->first()->run($app);
+    $is('one question, and none before five minutes', [1, []], [Queue::pushed(Count::class)->count(), $runs('2026-12-27 12:02')]);
 } finally {
     Carbon::setTestNow();
     CarbonImmutable::setTestNow();

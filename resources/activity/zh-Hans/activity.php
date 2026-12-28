@@ -3,6 +3,8 @@
 return [
     'server' => [
         'terraria' => [
+            'count_on' => '允许询问游戏有多少玩家',
+            'count_off' => '不再允许询问游戏有多少玩家',
             'settings' => '更改了 :file 中的设置：:names',
             'settings_back' => '撤销了 :file 中的设置更改',
             'kick' => '踢出了 :player',
