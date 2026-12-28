@@ -3,10 +3,11 @@ import { definePterodactylExtension, http } from '@pterodactyl/sdk';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { hereQuery } from './here';
 import { useOpen, useSaid } from './plans';
+import { named } from './named';
 
 export default definePterodactylExtension({
     setup({ screens }) {
-        screens.register('main', () => import('./Page'), {
+        screens.register('main', named(() => import('./Page')), {
             visible: function useVisible({ server }) {
                 const open = useOpen('terraria', server);
                 const uuid = server?.attributes.uuid;

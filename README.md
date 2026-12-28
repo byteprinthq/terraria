@@ -3,7 +3,7 @@
 Everything a Terraria server needs, on one page: settings as forms, players and bans, worlds with a way back, mods and plugins, versions, events and planned
 restarts. For the plain server, TShock and tModLoader; each shows only what it can do.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![The overview of a Terraria server: players, world, time in the game and what needs attention](art/page.webp)
 
@@ -93,7 +93,7 @@ Time, weather, armies and clean-up at a press, and a restart with warnings in th
 
 ### See who came when
 
-With our free extension [Insights](https://github.com/byteprinthq/insights) 1.1 the first page shows players, processor, memory and network over 24 hours, seven
+With our extension [Insights](https://github.com/bloxent/insights) 1.1 the first page shows players, processor, memory and network over 24 hours, seven
 and thirty days.
 
 ![The first page with the state, four figures and a chart of players](art/lastday.webp)
@@ -111,15 +111,15 @@ minutes. Each question leaves one or two lines in the console, and one for each 
 
 You need Pterodactyl v2.
 
-**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/byteprinthq/terraria/releases/latest). In the admin area open **Extensions**, press **Install**,
+**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/bloxent/terraria/releases/latest). In the admin area open **Extensions**, press **Install**,
 choose the file and tick **Enable after install**. For an update do the same with the newer file; the panel asks before it replaces the old one.
 
-**With one press.** Our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area lists all our extensions, installs and updates them, and goes back when
+**With one press.** Our page [Bloxent](https://github.com/bloxent/bloxent#install) in the admin area lists all our extensions, installs and updates them, and goes back when
 you do not like a version. You bring it into the panel once.
 
-**With one line.** [byp](https://github.com/byteprinthq/byteprint) is our free tool for the machine the panel runs on. It installs, updates and takes back:
+**With one line.** [blx](https://github.com/bloxent/bloxent) is our tool for the machine the panel runs on. It installs, updates and takes back:
 
-    byp install https://github.com/byteprinthq/terraria
+    blx install https://github.com/bloxent/terraria
 
 The queue worker and the scheduler of the panel have to run, as the panel itself needs them.
 
@@ -173,9 +173,9 @@ What was seen on real servers, with the versions it was tried with: [docs/facts.
 
 ## Remove it
 
-    byp remove terraria
+    blx remove terraria
 
-`byp off terraria` only pauses it: the page and its addresses are gone, planned restarts do not run, everything is kept until `byp on terraria`.
+`blx off terraria` only pauses it: the page and its addresses are gone, planned restarts do not run, everything is kept until `blx on terraria`.
 
 Removing takes away the page and the settings of the extension. It does not touch worlds, mods or what was set in the game.
 
@@ -196,13 +196,13 @@ Removing takes away the page and the settings of the extension. It does not touc
 
 ## Build it yourself
 
-    byp dev
+    blx dev
 
 Tests: `tests/run.sh <panel>` runs `units.php` for reading and writing and `panel.php` for every route with a pretended TShock. `tests/guest.py` joins a real server as a player.
 
 ## Made by Zrzur
 
-This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+This is part of [Bloxent](https://github.com/bloxent), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
 Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 Terraria is a trademark of Re-Logic, used here only to say what this is for.
@@ -218,3 +218,5 @@ Terraria is a trademark of Re-Logic, used here only to say what this is for.
 - Parts that came from others keep their own licence. They are named in the file.
 
 The source is open to read; it is not "open source" in the sense of the Open Source Initiative, because of the third point.
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.
